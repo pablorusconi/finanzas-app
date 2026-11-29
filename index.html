@@ -960,9 +960,9 @@ function toggleTheme() {
 
 const SHEET_ID = '1zvOKdJvDo9kwuPbsXm1o9I5SgNV_R-OxUn7oEmskdIY';
 const WORKER_URL = 'https://holy-rice-0ee7.pabloerusconi.workers.dev/';
-const SHEET_NAME = 'Expenses 2026';
+const SHEET_NAME = 'Exp 2026';
 const HEADERS = ['Date','Amount','Category','Subcategory','Description','Type','Paid_by','Pablo_amount','Julieta_amount'];
-const INCOME_SHEET_NAME = 'Incomes 2026';
+const INCOME_SHEET_NAME = 'Inc 2026';
 const INCOME_HEADERS = ['Date','Gross','Tax','Super','Net','Category','Description','Tax_pct','Super_pct'];
 const incomeCats = ['Salary','Freelance','Dividends','Investments','Crypto / Stocks','Gift','Prize','Other'];
 
@@ -1139,10 +1139,10 @@ async function loadExistingData(token) {
   const [gastosRes, ingresosRes, hE24, hE25, hI24, hI25] = await Promise.all([
     fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc(SHEET_NAME)}!A2:I`,{headers:h}),
     fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc(INCOME_SHEET_NAME)}!A2:I`,{headers:h}),
-    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Expenses 2024')}!A2:F`,{headers:h}).catch(()=>null),
-    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Expenses 2025')}!A2:F`,{headers:h}).catch(()=>null),
-    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Incomes 2024')}!A2:G`,{headers:h}).catch(()=>null),
-    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Incomes 2025')}!A2:G`,{headers:h}).catch(()=>null)
+    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Exp 2024')}!A2:F`,{headers:h}).catch(()=>null),
+    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Exp 2025')}!A2:F`,{headers:h}).catch(()=>null),
+    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Inc 2024')}!A2:G`,{headers:h}).catch(()=>null),
+    fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Inc 2025')}!A2:G`,{headers:h}).catch(()=>null)
   ]);
 
   const data=await gastosRes.json();
@@ -2517,7 +2517,7 @@ async function loadPortfolio(force=false){
     const enc=s=>encodeURIComponent(s);
 
     const [bsRes, snapsRes] = await Promise.all([
-      fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Balance Sheet')}!A1:H50`,{headers:h}),
+      fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Balance')}!A1:H50`,{headers:h}),
       fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${enc('Snapshots')}!A1:G50`,{headers:h})
     ]);
 
@@ -2558,7 +2558,7 @@ function renderPortfolio(bsRows, snapRows){
   const deltaEl=document.getElementById('pf-nw-delta');
   if(nwEl) nwEl.textContent=totalAssets===0?'—':fmtPF(netWorth);
   if(deltaEl){
-    if(totalAssets===0){deltaEl.textContent='completá Balance Sheet en Google Sheets';deltaEl.className='pf-nw-delta flat';}
+    if(totalAssets===0){deltaEl.textContent='completá la tab Balance en Google Sheets';deltaEl.className='pf-nw-delta flat';}
     else if(prevNW===0){deltaEl.textContent='sin snapshot anterior';deltaEl.className='pf-nw-delta flat';}
     else{
       const sign=delta>=0?'+':'';
@@ -2613,7 +2613,7 @@ function renderPortfolio(bsRows, snapRows){
   const tbody=document.getElementById('pf-asset-body');
   if(tbody){
     if(assets.length===0&&liabilities.length===0){
-      tbody.innerHTML='<tr><td colspan="3" class="pf-empty">Completá los valores en "Balance Sheet" en Google Sheets</td></tr>';
+      tbody.innerHTML='<tr><td colspan="3" class="pf-empty">Completá los valores en "Balance" en Google Sheets</td></tr>';
     } else {
       let html='';
       // Group by category
